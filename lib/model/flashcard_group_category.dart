@@ -3,8 +3,9 @@
 
 class FlashcardGroupCategory {
 
-  int groupId;
-  int categoryId;
+
+  String groupId;
+  String categoryId;
 
   FlashcardGroupCategory({required this.groupId,required this.categoryId});
 }

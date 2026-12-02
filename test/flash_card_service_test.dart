@@ -19,7 +19,7 @@ void main(){
     final flashcardService = FlashcardService();
 
     flashcardService.createFlashcardGroup("Test");
-    int groupId = flashcardService.flashcardGroups.first.id;
+    String groupId = flashcardService.flashcardGroups.first.id;
     flashcardService.addFlashcardToGroup(groupId, question: "Who there?", answer: "Knock Knock"); 
       
     expect(flashcardService.flashcardGroups.first.flashcards.first.question, "Who there?");
@@ -30,13 +30,13 @@ void main(){
     final flashcardService = FlashcardService();
 
     flashcardService.createFlashcardGroup("Test");
-    int groupId = flashcardService.flashcardGroups.first.id;
+    String groupId = flashcardService.flashcardGroups.first.id;
     flashcardService.addFlashcardToGroup(groupId, question: "Who there?", answer: "Knock Knock"); 
       
     expect(flashcardService.flashcardGroups.first.flashcards.first.question, "Who there?");
     expect(flashcardService.flashcardGroups.first.flashcards.first.answer, "Knock Knock");
 
-    int flashcardId = flashcardService.flashcardGroups.first.flashcards.first.id;
+    String flashcardId = flashcardService.flashcardGroups.first.flashcards.first.id;
 
     flashcardService.removeFlashcardFromGroup(groupId, flashcardId);
     
@@ -57,8 +57,8 @@ void main(){
     flashcardService.createFlashcardGroup("Group1");
     flashcardService.createCategory("Category1");
 
-    int groupId = flashcardService.flashcardGroups.first.id;
-    int categoryId = flashcardService.categories.first.id;
+    String groupId = flashcardService.flashcardGroups.first.id;
+    String categoryId = flashcardService.categories.first.id;
 
     flashcardService.assignedCategoryToGroup(groupId: groupId, categoryId: categoryId);
 

@@ -1,11 +1,12 @@
 
 
+import 'package:think_flash/util/uuid_generator.dart';
+
 class FlashcardCategory {
 
-  static int _id = 0;
 
-  int id;
+  String id;
   String name;
 
-  FlashcardCategory({required this.name}) : id = _id++;
+  FlashcardCategory({required this.name}) : id = uuidGenerator.v4();
 }

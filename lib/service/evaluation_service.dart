@@ -15,7 +15,7 @@ class EvaluationService {
   // Evaluate an individual flashcard
   void evaluateCard({
     required EvalHistory history,
-    required int flashcardId,
+    required String flashcardId,
     required bool isCorrect,
   }) {
     final evaluation = CardEvaluation(
@@ -59,7 +59,7 @@ class EvaluationService {
   }
 
   // Get evaluation history by ID
-  EvalHistory? getHistoryById(FlashcardGroup group, int historyId) {
+  EvalHistory? getHistoryById(FlashcardGroup group, String historyId) {
     for (final history in group.evaluationHistories) {
       if (history.id == historyId) {
         return history;

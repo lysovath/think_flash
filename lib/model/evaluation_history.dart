@@ -1,13 +1,13 @@
 import 'package:think_flash/model/card_evaluation.dart';
+import 'package:think_flash/util/uuid_generator.dart';
 
 class EvalHistory {
-  static int _id = 0;
 
-  final int id;
+  final String id;
   final List<CardEvaluation> cardEvaluations;
 
   EvalHistory({required this.cardEvaluations})
-    : id = _id++;
+    : id = uuidGenerator.v4();
 
   int get totalEvaluated => cardEvaluations.length;
 

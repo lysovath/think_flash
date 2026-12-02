@@ -1,16 +1,16 @@
 import 'package:think_flash/model/flashcard.dart';
 import 'package:think_flash/model/evaluation_history.dart';
+import 'package:think_flash/util/uuid_generator.dart';
 
 class FlashcardGroup {
-  static int _id = 0;
 
-  int id;
+  String id;
   String name;
   List<Flashcard> flashcards = [];
 
   List<EvalHistory> evaluationHistories = [];
 
-  FlashcardGroup({required this.name, this.flashcards = const []}) : id = _id++;
+  FlashcardGroup({required this.name}) : id = uuidGenerator.v4();
 
   int get totalFlashcard => flashcards.length;
 

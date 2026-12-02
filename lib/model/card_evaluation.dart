@@ -1,10 +1,10 @@
-class CardEvaluation {
-  static int _id = 0;
+import 'package:think_flash/util/uuid_generator.dart';
 
-  final int id;
-  final int flashcardId;
+class CardEvaluation {
+  final String id;
+  final String flashcardId;
   final bool isCorrect;
 
   CardEvaluation({required this.flashcardId, required this.isCorrect})
-    : id = _id++;
+    : id = uuidGenerator.v4();
 }

@@ -27,8 +27,9 @@ void main() {
 
     final flashcardGroup = FlashcardGroup(
       name: 'Programming',
-      flashcards: [card],
     );
+
+    flashcardGroup.addFlashcard(question: card.question, answer: card.answer);
 
     final history = evaluationService.startEvaluation(flashcardGroup);
 
@@ -53,8 +54,9 @@ void main() {
 
     final flashcardGroup = FlashcardGroup(
       name: 'Programming',
-      flashcards: [card],
     );
+
+    flashcardGroup.addFlashcard(question: card.question, answer: card.answer);
 
     final history = evaluationService.startEvaluation(flashcardGroup);
 
@@ -77,8 +79,10 @@ void main() {
 
     final flashcardGroup = FlashcardGroup(
       name: 'Programming',
-      flashcards: [card1, card2],
     );
+
+    flashcardGroup.addFlashcard(question: card1.question, answer: card1.answer);
+    flashcardGroup.addFlashcard(question: card2.question, answer: card2.answer);
 
     final history = evaluationService.startEvaluation(flashcardGroup);
 
@@ -102,8 +106,11 @@ void main() {
 
     final flashcardGroup = FlashcardGroup(
       name: 'Programming',
-      flashcards: [card1, card2],
     );
+
+    flashcardGroup.addFlashcard(question: card1.question, answer: card1.answer);
+    flashcardGroup.addFlashcard(question: card2.question, answer: card2.answer);
+
 
     final history = evaluationService.startEvaluation(flashcardGroup);
 
@@ -127,8 +134,10 @@ void main() {
 
     final flashcardGroup = FlashcardGroup(
       name: 'Programming',
-      flashcards: [card1, card2],
     );
+
+    flashcardGroup.addFlashcard(question: card1.question, answer: card1.answer);
+    flashcardGroup.addFlashcard(question: card2.question, answer: card2.answer);
 
     final history = evaluationService.startEvaluation(flashcardGroup);
 
@@ -181,8 +190,10 @@ void main() {
 
     final flashcardGroup = FlashcardGroup(
       name: 'Programming',
-      flashcards: [card1, card2],
     );
+
+    flashcardGroup.addFlashcard(question: card1.question, answer: card1.answer);
+    flashcardGroup.addFlashcard(question: card2.question, answer: card2.answer);
 
     final firstHistory = evaluationService.startEvaluation(flashcardGroup);
 

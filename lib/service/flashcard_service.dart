@@ -22,7 +22,7 @@ class FlashcardService {
     flashcardGroups.add(newFlashcardGroup);
   }
 
-  void addFlashcardToGroup(int groupId, {required String question, required String answer}){
+  void addFlashcardToGroup(String groupId, {required String question, required String answer}){
     FlashcardGroup? flashcardGroup = flashcardGroups.where((group) => group.id == groupId).firstOrNull;
 
     if(flashcardGroup == null){
@@ -40,7 +40,7 @@ class FlashcardService {
     flashcardGroup.addFlashcard(question: question, answer: answer);
   }
 
-  void removeFlashcardFromGroup(int groupId, int flashcardId){
+  void removeFlashcardFromGroup(String groupId, String flashcardId){
     FlashcardGroup? flashcardGroup = flashcardGroups.where((group) => group.id == groupId).firstOrNull;
 
     if(flashcardGroup == null){
@@ -66,7 +66,7 @@ class FlashcardService {
     categories.add(newCategory);
   }
 
-  void removeCategory(int categoryId){
+  void removeCategory(String categoryId){
 
     FlashcardCategory? flashcardCategory = categories.where((category) => category.id == categoryId).firstOrNull;
 
@@ -77,7 +77,7 @@ class FlashcardService {
     categories.removeWhere((category) => category.id == categoryId);
   }
 
-  void updateCategory(int categoryId, String newName){
+  void updateCategory(String categoryId, String newName){
 
     if(newName.trim().isEmpty){
       throw Exception("Name can't be empty");
@@ -91,7 +91,7 @@ class FlashcardService {
     categories[categoryIdx].name = newName;
   }
 
-  void assignedCategoryToGroup({required int groupId, required int categoryId}){
+  void assignedCategoryToGroup({required String groupId, required String categoryId}){
     FlashcardGroup? flashcardGroup = flashcardGroups.where((group) => group.id == groupId).firstOrNull;
     if(flashcardGroup == null){
       throw Exception("Flashcard Group doesn't exist");
@@ -111,7 +111,7 @@ class FlashcardService {
     groupCategorys.add(newGroupCategory);
   }
 
-  void removeCategoryFromGroup({required int groupId, required int categoryId}){
+  void removeCategoryFromGroup({required String groupId, required String categoryId}){
     FlashcardGroupCategory? groupCategory = groupCategorys.where((ele) => ele.groupId == groupId && ele.categoryId == categoryId).firstOrNull;
     if(groupCategory == null){
       throw Exception("Category has not assigned to this group!");

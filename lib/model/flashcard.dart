@@ -1,13 +1,14 @@
 
 
+import 'package:think_flash/util/uuid_generator.dart';
+
 class Flashcard {
 
-  static int _id = 0;
   
-  int id;
+  String id;
   String question;
   String answer;
 
-  Flashcard({required this.question, required this.answer}) : id = _id++;
+  Flashcard({required this.question, required this.answer}) : id = uuidGenerator.v4();
 
 }
