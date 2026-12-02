@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:think_flash/model/flashcard.dart';
-import 'package:think_flash/model/flashcard_group.dart';
+import 'package:think_flash/model/flashcard_set.dart';
 import 'package:think_flash/service/evaluation_service.dart';
 
 void main() {
@@ -8,12 +8,12 @@ void main() {
   test('starts a new evaluation history', () {
     final evaluationService = EvaluationService();
 
-    final flashcardGroup = FlashcardGroup(name: 'Programming');
+    final flashcardSet = FlashcardSet(name: 'Programming');
 
-    final history = evaluationService.startEvaluation(flashcardGroup);
+    final history = evaluationService.startEvaluation(flashcardSet);
 
     expect(history.cardEvaluations.length, 0);
-    expect(flashcardGroup.evaluationHistories.length, 1);
+    expect(flashcardSet.evaluationHistories.length, 1);
   });
 
   // Evaluate a card as correct
@@ -25,13 +25,13 @@ void main() {
       answer: 'A UI toolkit',
     );
 
-    final flashcardGroup = FlashcardGroup(
+    final flashcardSet = FlashcardSet(
       name: 'Programming',
     );
 
-    flashcardGroup.addFlashcard(question: card.question, answer: card.answer);
+    flashcardSet.addFlashcard(question: card.question, answer: card.answer);
 
-    final history = evaluationService.startEvaluation(flashcardGroup);
+    final history = evaluationService.startEvaluation(flashcardSet);
 
     evaluationService.evaluateCard(
       history: history,
@@ -52,13 +52,13 @@ void main() {
       answer: 'A programming language',
     );
 
-    final flashcardGroup = FlashcardGroup(
+    final flashcardSet = FlashcardSet(
       name: 'Programming',
     );
 
-    flashcardGroup.addFlashcard(question: card.question, answer: card.answer);
+    flashcardSet.addFlashcard(question: card.question, answer: card.answer);
 
-    final history = evaluationService.startEvaluation(flashcardGroup);
+    final history = evaluationService.startEvaluation(flashcardSet);
 
     evaluationService.evaluateCard(
       history: history,
@@ -77,16 +77,16 @@ void main() {
     final card1 = Flashcard(question: 'Question 1', answer: 'Answer 1');
     final card2 = Flashcard(question: 'Question 2', answer: 'Answer 2');
 
-    final flashcardGroup = FlashcardGroup(
+    final flashcardSet = FlashcardSet(
       name: 'Programming',
     );
 
-    flashcardGroup.addFlashcard(question: card1.question, answer: card1.answer);
-    flashcardGroup.addFlashcard(question: card2.question, answer: card2.answer);
+    flashcardSet.addFlashcard(question: card1.question, answer: card1.answer);
+    flashcardSet.addFlashcard(question: card2.question, answer: card2.answer);
 
-    final history = evaluationService.startEvaluation(flashcardGroup);
+    final history = evaluationService.startEvaluation(flashcardSet);
 
-    for (final card in flashcardGroup.flashcards) {
+    for (final card in flashcardSet.flashcards) {
       evaluationService.evaluateCard(
         history: history,
         flashcardId: card.id,
@@ -104,17 +104,17 @@ void main() {
     final card1 = Flashcard(question: 'Question 1', answer: 'Answer 1');
     final card2 = Flashcard(question: 'Question 2', answer: 'Answer 2');
 
-    final flashcardGroup = FlashcardGroup(
+    final flashcardSet = FlashcardSet(
       name: 'Programming',
     );
 
-    flashcardGroup.addFlashcard(question: card1.question, answer: card1.answer);
-    flashcardGroup.addFlashcard(question: card2.question, answer: card2.answer);
+    flashcardSet.addFlashcard(question: card1.question, answer: card1.answer);
+    flashcardSet.addFlashcard(question: card2.question, answer: card2.answer);
 
 
-    final history = evaluationService.startEvaluation(flashcardGroup);
+    final history = evaluationService.startEvaluation(flashcardSet);
 
-    for (final card in flashcardGroup.flashcards) {
+    for (final card in flashcardSet.flashcards) {
       evaluationService.evaluateCard(
         history: history,
         flashcardId: card.id,
@@ -132,14 +132,14 @@ void main() {
     final card1 = Flashcard(question: 'Question 1', answer: 'Answer 1');
     final card2 = Flashcard(question: 'Question 2', answer: 'Answer 2');
 
-    final flashcardGroup = FlashcardGroup(
+    final flashcardSet = FlashcardSet(
       name: 'Programming',
     );
 
-    flashcardGroup.addFlashcard(question: card1.question, answer: card1.answer);
-    flashcardGroup.addFlashcard(question: card2.question, answer: card2.answer);
+    flashcardSet.addFlashcard(question: card1.question, answer: card1.answer);
+    flashcardSet.addFlashcard(question: card2.question, answer: card2.answer);
 
-    final history = evaluationService.startEvaluation(flashcardGroup);
+    final history = evaluationService.startEvaluation(flashcardSet);
 
     evaluationService.evaluateCard(
       history: history,
@@ -160,23 +160,23 @@ void main() {
   test('returns zero when no cards have been evaluated', () {
     final evaluationService = EvaluationService();
 
-    final flashcardGroup = FlashcardGroup(name: 'Programming');
+    final flashcardSet = FlashcardSet(name: 'Programming');
 
-    final history = evaluationService.startEvaluation(flashcardGroup);
+    final history = evaluationService.startEvaluation(flashcardSet);
 
     expect(evaluationService.calculateScore(history), 0.0);
   });
 
   // Retrieve all evaluation histories
-  test('retrieves all evaluation histories of a flashcard group', () {
+  test('retrieves all evaluation histories of a flashcard Set', () {
     final evaluationService = EvaluationService();
 
-    final flashcardGroup = FlashcardGroup(name: 'Programming');
+    final flashcardSet = FlashcardSet(name: 'Programming');
 
-    evaluationService.startEvaluation(flashcardGroup);
-    evaluationService.startEvaluation(flashcardGroup);
+    evaluationService.startEvaluation(flashcardSet);
+    evaluationService.startEvaluation(flashcardSet);
 
-    final histories = evaluationService.getHistory(flashcardGroup);
+    final histories = evaluationService.getHistory(flashcardSet);
 
     expect(histories.length, 2);
   });
@@ -188,14 +188,14 @@ void main() {
     final card1 = Flashcard(question: 'Question 1', answer: 'Answer 1');
     final card2 = Flashcard(question: 'Question 2', answer: 'Answer 2');
 
-    final flashcardGroup = FlashcardGroup(
+    final flashcardSet = FlashcardSet(
       name: 'Programming',
     );
 
-    flashcardGroup.addFlashcard(question: card1.question, answer: card1.answer);
-    flashcardGroup.addFlashcard(question: card2.question, answer: card2.answer);
+    flashcardSet.addFlashcard(question: card1.question, answer: card1.answer);
+    flashcardSet.addFlashcard(question: card2.question, answer: card2.answer);
 
-    final firstHistory = evaluationService.startEvaluation(flashcardGroup);
+    final firstHistory = evaluationService.startEvaluation(flashcardSet);
 
     evaluationService.evaluateCard(
       history: firstHistory,
@@ -203,7 +203,7 @@ void main() {
       isCorrect: true,
     );
 
-    final secondHistory = evaluationService.startEvaluation(flashcardGroup);
+    final secondHistory = evaluationService.startEvaluation(flashcardSet);
 
     evaluationService.evaluateCard(
       history: secondHistory,

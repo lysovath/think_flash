@@ -1,13 +1,13 @@
-import 'package:think_flash/model/flashcard_group.dart';
+import 'package:think_flash/model/flashcard_set.dart';
 import 'package:think_flash/model/evaluation_history.dart';
 import 'package:think_flash/model/card_evaluation.dart';
 
 class EvaluationService {
   // Start a new evaluation session
-  EvalHistory startEvaluation(FlashcardGroup group) {
+  EvalHistory startEvaluation(FlashcardSet set) {
     final history = EvalHistory(cardEvaluations: []);
 
-    group.evaluationHistories.add(history);
+    set.evaluationHistories.add(history);
 
     return history;
   }
@@ -53,14 +53,14 @@ class EvaluationService {
         .length;
   }
 
-  // Get all evaluation histories of a group
-  List<EvalHistory> getHistory(FlashcardGroup group) {
-    return group.evaluationHistories;
+  // Get all evaluation histories of a set
+  List<EvalHistory> getHistory(FlashcardSet set) {
+    return set.evaluationHistories;
   }
 
   // Get evaluation history by ID
-  EvalHistory? getHistoryById(FlashcardGroup group, String historyId) {
-    for (final history in group.evaluationHistories) {
+  EvalHistory? getHistoryById(FlashcardSet set, String historyId) {
+    for (final history in set.evaluationHistories) {
       if (history.id == historyId) {
         return history;
       }

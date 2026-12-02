@@ -2,31 +2,31 @@
 
 import 'package:think_flash/model/flashcard.dart';
 import 'package:think_flash/model/flashcard_category.dart';
-import 'package:think_flash/model/flashcard_group.dart';
-import 'package:think_flash/model/flashcard_group_category.dart';
+import 'package:think_flash/model/flashcard_set.dart';
+import 'package:think_flash/model/flashcard_set_category.dart';
 
 class FlashcardService {
 
-  final List<FlashcardGroup> flashcardGroups = [];
+  final List<FlashcardSet> flashcardSets = [];
   final List<FlashcardCategory> categories = [];
-  final List<FlashcardGroupCategory> groupCategorys = [];
+  final List<FlashcardSetCategory> setCategorys = [];
 
 
-  void createFlashcardGroup(String groupName){
+  void createFlashcardSet(String setName){
 
-    if(groupName.trim().isEmpty) {
-      throw Exception("Groupname can't be empty");
+    if(setName.trim().isEmpty) {
+      throw Exception("setname can't be empty");
     }
 
-    FlashcardGroup newFlashcardGroup = FlashcardGroup(name: groupName);
-    flashcardGroups.add(newFlashcardGroup);
+    FlashcardSet newFlashcardSet = FlashcardSet(name: setName);
+    flashcardSets.add(newFlashcardSet);
   }
 
-  void addFlashcardToGroup(String groupId, {required String question, required String answer}){
-    FlashcardGroup? flashcardGroup = flashcardGroups.where((group) => group.id == groupId).firstOrNull;
+  void addFlashcardToSet(String setId, {required String question, required String answer}){
+    FlashcardSet? flashcardSet = flashcardSets.where((set) => set.id == setId).firstOrNull;
 
-    if(flashcardGroup == null){
-      throw Exception("Flashcard Group doesn't exist");
+    if(flashcardSet == null){
+      throw Exception("Flashcard set doesn't exist");
     }
 
     if(question.trim().isEmpty){
@@ -37,23 +37,23 @@ class FlashcardService {
       throw Exception("Answer must not be empty");
     }
 
-    flashcardGroup.addFlashcard(question: question, answer: answer);
+    flashcardSet.addFlashcard(question: question, answer: answer);
   }
 
-  void removeFlashcardFromGroup(String groupId, String flashcardId){
-    FlashcardGroup? flashcardGroup = flashcardGroups.where((group) => group.id == groupId).firstOrNull;
+  void removeFlashcardFromSet(String setId, String flashcardId){
+    FlashcardSet? flashcardSet = flashcardSets.where((set) => set.id == setId).firstOrNull;
 
-    if(flashcardGroup == null){
-      throw Exception("Flashcard Group doesn't exist");
+    if(flashcardSet == null){
+      throw Exception("Flashcard set doesn't exist");
     }
 
-    Flashcard? flashCard = flashcardGroup.flashcards.where((flashcard) => flashcard.id == flashcardId).firstOrNull;
+    Flashcard? flashCard = flashcardSet.flashcards.where((flashcard) => flashcard.id == flashcardId).firstOrNull;
 
     if(flashCard == null){
       throw Exception("Flashcard doesn't exist");
     }
 
-    flashcardGroup.flashcards.removeWhere((flashcard) => flashcard.id == flashcardId);
+    flashcardSet.flashcards.removeWhere((flashcard) => flashcard.id == flashcardId);
   }
 
   void createCategory(String name){
@@ -91,10 +91,10 @@ class FlashcardService {
     categories[categoryIdx].name = newName;
   }
 
-  void assignedCategoryToGroup({required String groupId, required String categoryId}){
-    FlashcardGroup? flashcardGroup = flashcardGroups.where((group) => group.id == groupId).firstOrNull;
-    if(flashcardGroup == null){
-      throw Exception("Flashcard Group doesn't exist");
+  void assignedCategoryToSet({required String setId, required String categoryId}){
+    FlashcardSet? flashcardSet = flashcardSets.where((set) => set.id == setId).firstOrNull;
+    if(flashcardSet == null){
+      throw Exception("Flashcard set doesn't exist");
     }
 
     FlashcardCategory? flashcardCategory = categories.where((category) => category.id == categoryId).firstOrNull;
@@ -102,21 +102,21 @@ class FlashcardService {
       throw Exception("Category doesn't exist");
     }
     
-    FlashcardGroupCategory? groupCategory = groupCategorys.where((ele) => ele.groupId == groupId && ele.categoryId == categoryId).firstOrNull;
-    if(groupCategory != null){
-      throw Exception("Category already assigned for this group.");
+    FlashcardSetCategory? setCategory = setCategorys.where((ele) => ele.setId == setId && ele.categoryId == categoryId).firstOrNull;
+    if(setCategory != null){
+      throw Exception("Category already assigned for this set.");
     }
 
-    FlashcardGroupCategory newGroupCategory = FlashcardGroupCategory(groupId: groupId, categoryId: categoryId);
-    groupCategorys.add(newGroupCategory);
+    FlashcardSetCategory newsetCategory = FlashcardSetCategory(setId: setId, categoryId: categoryId);
+    setCategorys.add(newsetCategory);
   }
 
-  void removeCategoryFromGroup({required String groupId, required String categoryId}){
-    FlashcardGroupCategory? groupCategory = groupCategorys.where((ele) => ele.groupId == groupId && ele.categoryId == categoryId).firstOrNull;
-    if(groupCategory == null){
-      throw Exception("Category has not assigned to this group!");
+  void removeCategoryFromSet({required String setId, required String categoryId}){
+    FlashcardSetCategory? setCategory = setCategorys.where((ele) => ele.setId == setId && ele.categoryId == categoryId).firstOrNull;
+    if(setCategory == null){
+      throw Exception("Category has not assigned to this set!");
     }
 
-    groupCategorys.removeWhere((ele) => ele.groupId == groupId && ele.categoryId == categoryId);
+    setCategorys.removeWhere((ele) => ele.setId == setId && ele.categoryId == categoryId);
   }
 }
