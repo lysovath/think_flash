@@ -2,6 +2,7 @@
 
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:think_flash/model/flashcard_set.dart';
 import 'package:think_flash/service/flashcard_service.dart';
 
 void main(){
@@ -64,5 +65,25 @@ void main(){
 
     expect(flashcardService.setCategorys.first.setId, setId);
     expect(flashcardService.setCategorys.first.categoryId, categoryId);
+  });
+
+  test("Successfully export flashcard", () {
+    final flashcardService = FlashcardService();
+
+    flashcardService.createFlashcardSet("Test");
+    flashcardService.addFlashcardToSet(flashcardService.flashcardSets.first.id, question: "Hello", answer: "World");
+
+    flashcardService.exportFlashcardSet(flashcardSetId: flashcardService.flashcardSets.first.id);
+
+    expect('{"name":"Test","cards":[{"question":"Hello","answer":"World"}]}', flashcardService.exportFlashcardSet(flashcardSetId: flashcardService.flashcardSets.first.id));
+  });
+
+  test("Successfully import flashcard", () {
+    final flashcardService = FlashcardService();
+
+    FlashcardSet flashcardSet = flashcardService.importFlashcardSet('{"name": "General Knowledge","cards": [{"question": "What is the largest planet?","answer": "Jupiter"}]}');
+
+    expect("General Knowledge", flashcardSet.name);
+    expect(1, flashcardSet.flashcards.length);
   });
 }

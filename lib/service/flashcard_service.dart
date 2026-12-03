@@ -1,5 +1,7 @@
 
 
+import 'dart:convert';
+
 import 'package:think_flash/model/flashcard.dart';
 import 'package:think_flash/model/flashcard_category.dart';
 import 'package:think_flash/model/flashcard_set.dart';
@@ -118,5 +120,42 @@ class FlashcardService {
     }
 
     setCategorys.removeWhere((ele) => ele.setId == setId && ele.categoryId == categoryId);
+  }
+
+  String exportFlashcardSet({required String flashcardSetId}){
+    FlashcardSet? flashcardSet = _findFlashcardSetById(flashcardSetId);
+    
+    if(flashcardSet == null) throw Exception("Flashcard set doesn't exist");
+
+    String res = jsonEncode(flashcardSet.toJson());
+    print(res);
+    return res;
+  }
+
+
+  FlashcardSet importFlashcardSet(String text){
+    var res = jsonDecode(text);
+
+    if(res is! Map) throw Exception("Invalid File content 1");
+
+    if(res["name"] == null || res["name"] is! String) throw Exception("Invalid File content 2");
+
+    if(res["cards"] == null || res["cards"] is! List) throw Exception("Invalid File content 3");
+
+    FlashcardSet flashcardSet = FlashcardSet(name: res["name"]);
+
+    for(var card in res["cards"]){
+      if(card is! Map) throw Exception("Invalid File content 4");
+
+      if(card["question"] == null || card["answer"] == null) throw Exception("Invalid File content 5");
+      if(card["question"] is! String || card["answer"] is! String) throw Exception("Invalid File content 6");
+
+      flashcardSet.addFlashcard(question: card["question"], answer: card["answer"]);
+    }
+    return flashcardSet;
+  }
+
+  FlashcardSet? _findFlashcardSetById(String flashCardSetId){
+    return flashcardSets.where(((element) => element.id == flashCardSetId)).firstOrNull;
   }
 }

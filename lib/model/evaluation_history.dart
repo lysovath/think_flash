@@ -5,9 +5,10 @@ class EvalHistory {
 
   final String id;
   final List<CardEvaluation> cardEvaluations;
+  final DateTime date;
 
   EvalHistory({required this.cardEvaluations})
-    : id = uuidGenerator.v4();
+    : id = uuidGenerator.v4(), date = DateTime.now();
 
   int get totalEvaluated => cardEvaluations.length;
 

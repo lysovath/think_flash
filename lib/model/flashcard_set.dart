@@ -18,4 +18,11 @@ class FlashcardSet {
     Flashcard newFlashcard = Flashcard(question: question, answer: answer);
     flashcards.add(newFlashcard);
   }
+
+  Map<String, dynamic> toJson(){
+    return {
+      "name": name,
+      "cards": flashcards.map((flashcard) => flashcard.toJson()).toList()
+    };
+  }
 }
