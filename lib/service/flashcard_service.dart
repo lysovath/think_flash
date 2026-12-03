@@ -2,6 +2,7 @@
 
 import 'dart:convert';
 
+import 'package:flutter/material.dart';
 import 'package:think_flash/model/flashcard.dart';
 import 'package:think_flash/model/flashcard_category.dart';
 import 'package:think_flash/model/flashcard_set.dart';
@@ -56,6 +57,35 @@ class FlashcardService {
     }
 
     flashcardSet.flashcards.removeWhere((flashcard) => flashcard.id == flashcardId);
+  }
+
+  List<FlashcardSet> filterFlashcardSetByCategories(List<String> categoryIds){
+
+    if(categoryIds.isEmpty){
+      return flashcardSets;
+    }
+
+
+    Set flashcardSetIds = {};
+
+    for(String categoryId in categoryIds){
+      for(int i = 0; i < setCategorys.length ; i++){
+        if(setCategorys[i].categoryId == categoryId){
+          flashcardSetIds.add(setCategorys[i].setId);
+        }
+      }
+    }
+
+    List<FlashcardSet> cardSets = [];
+
+    for(String flashcardSetId in flashcardSetIds){
+      FlashcardSet? flashcardSet = _findFlashcardSetById(flashcardSetId);
+      if(flashcardSet != null){
+        cardSets.add(flashcardSet);
+      }
+    }
+
+    return cardSets;
   }
 
   void createCategory(String name){
@@ -155,7 +185,7 @@ class FlashcardService {
     return flashcardSet;
   }
 
-  FlashcardSet? _findFlashcardSetById(String flashCardSetId){
-    return flashcardSets.where(((element) => element.id == flashCardSetId)).firstOrNull;
+  FlashcardSet? _findFlashcardSetById(String flashcardSetId){
+    return flashcardSets.where(((element) => element.id == flashcardSetId)).firstOrNull;
   }
 }
