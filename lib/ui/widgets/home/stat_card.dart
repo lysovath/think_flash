@@ -30,10 +30,11 @@ class StatCard extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           spacing: 10,
           children: [
             Text(title, style: TextStyle(color: textColor),),
-            Text(stat, style: TextStyle(color: textColor, fontSize: 32))
+            Text(stat, style: TextStyle(color: textColor, fontSize: 48, fontWeight: FontWeight(900)))
           ],
         ),
       ),
