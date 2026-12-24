@@ -1,14 +1,17 @@
 import 'dart:convert';
 
+import 'package:think_flash/model/evaluation_history.dart';
 import 'package:think_flash/model/flashcard.dart';
 import 'package:think_flash/model/flashcard_category.dart';
 import 'package:think_flash/model/flashcard_set.dart';
 import 'package:think_flash/model/flashcard_set_category.dart';
+import 'package:think_flash/service/evaluation_service.dart';
 
 class FlashcardService {
   final List<FlashcardSet> flashcardSets = [];
   final List<FlashcardCategory> categories = [];
   final List<FlashcardSetCategory> setCategorys = [];
+  final EvaluationService _evaluationService = EvaluationService();
 
   int get totalFlashcard => flashcardSets.fold(
     0,
@@ -271,44 +274,104 @@ class FlashcardService {
     );
   }
 
-  String exportFlashcardSet({required String flashcardSetId}) {
-    FlashcardSet? flashcardSet = _findFlashcardSetById(flashcardSetId);
+  String exportFlashcardSet({required List<String> flashcardSetIds}) {
 
-    if (flashcardSet == null) throw Exception("Flashcard set doesn't exist");
+    List<FlashcardSet> flashcardSets = [];
 
-    String res = jsonEncode(flashcardSet.toJson());
+    for(String flashcardSetId in flashcardSetIds){
+      FlashcardSet? flashcardSet = _findFlashcardSetById(flashcardSetId);
+
+      if(flashcardSet == null) throw Exception("1 or more sets not found.");
+
+      flashcardSets.add(flashcardSet);
+    }
+
+    String res = jsonEncode(flashcardSets);
     return res;
   }
 
-  FlashcardSet importFlashcardSet(String text) {
-    var res = jsonDecode(text);
+  List<FlashcardSet> importFlashcardSet(String text) {
+    var decoded = jsonDecode(text);
 
-    if (res is! Map) throw Exception("Invalid File content 1");
-
-    if (res["name"] == null || res["name"] is! String)
-      throw Exception("Invalid File content 2");
-
-    if (res["cards"] == null || res["cards"] is! List)
-      throw Exception("Invalid File content 3");
-
-    FlashcardSet flashcardSet = FlashcardSet(name: res["name"]);
-
-    for (var card in res["cards"]) {
-      if (card is! Map) throw Exception("Invalid File content 4");
-
-      if (card["question"] == null || card["answer"] == null) {
-        throw Exception("Invalid File content 5");
-      }
-      if (card["question"] is! String || card["answer"] is! String) {
-        throw Exception("Invalid File content 6");
-      }
-
-      flashcardSet.addFlashcard(
-        question: card["question"],
-        answer: card["answer"],
-      );
+    if (decoded is! List) {
+      throw Exception("Invalid File content");
     }
-    return flashcardSet;
+
+    List<FlashcardSet> importedSets = [];
+
+    for (var res in decoded) {
+      if (res is! Map) {
+        throw Exception("Invalid File content");
+      }
+
+      if (res["name"] == null || res["name"] is! String) {
+        throw Exception("Invalid File content");
+      }
+
+      if (res["cards"] == null || res["cards"] is! List) {
+        throw Exception("Invalid File content");
+      }
+
+      FlashcardSet flashcardSet = FlashcardSet(name: res["name"]);
+
+      for (var card in res["cards"]) {
+        if (card is! Map) {
+          throw Exception("Invalid File content 4");
+        }
+
+        if (card["question"] == null || card["answer"] == null) {
+          throw Exception("Invalid File content 5");
+        }
+        if (card["question"] is! String || card["answer"] is! String) {
+          throw Exception("Invalid File content 6");
+        }
+
+        flashcardSet.addFlashcard(
+          question: card["question"],
+          answer: card["answer"],
+        );
+      }
+
+      importedSets.add(flashcardSet);
+    }
+
+    return importedSets;
+  }
+
+  EvalHistory startEvaluation(FlashcardSet set) {
+    return _evaluationService.startEvaluation(set);
+  }
+
+  void evaluateCard({
+    required EvalHistory history,
+    required String flashcardId,
+    required bool isCorrect,
+  }) {
+    _evaluationService.evaluateCard(
+      history: history,
+      flashcardId: flashcardId,
+      isCorrect: isCorrect,
+    );
+  }
+
+  double calculateScore(EvalHistory history) {
+    return _evaluationService.calculateScore(history);
+  }
+
+  int getCorrectCount(EvalHistory history) {
+    return _evaluationService.getCorrectCount(history);
+  }
+
+  int getIncorrectCount(EvalHistory history) {
+    return _evaluationService.getIncorrectCount(history);
+  }
+
+  List<EvalHistory> getHistory(FlashcardSet set) {
+    return _evaluationService.getHistory(set);
+  }
+
+  EvalHistory? getHistoryById(FlashcardSet set, String historyId) {
+    return _evaluationService.getHistoryById(set, historyId);
   }
 
   FlashcardSet? _findFlashcardSetById(String flashcardSetId) {

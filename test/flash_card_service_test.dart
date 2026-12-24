@@ -73,17 +73,17 @@ void main(){
     flashcardService.createFlashcardSet("Test");
     flashcardService.addFlashcardToSet(flashcardService.flashcardSets.first.id, question: "Hello", answer: "World");
 
-    flashcardService.exportFlashcardSet(flashcardSetId: flashcardService.flashcardSets.first.id);
+    flashcardService.exportFlashcardSet(flashcardSetIds: [flashcardService.flashcardSets.first.id]);
 
-    expect('{"name":"Test","cards":[{"question":"Hello","answer":"World"}]}', flashcardService.exportFlashcardSet(flashcardSetId: flashcardService.flashcardSets.first.id));
+    expect('[{"name":"Test","cards":[{"question":"Hello","answer":"World"}]}]', flashcardService.exportFlashcardSet(flashcardSetIds: [flashcardService.flashcardSets.first.id]));
   });
 
   test("Successfully import flashcard", () {
     final flashcardService = FlashcardService();
 
-    FlashcardSet flashcardSet = flashcardService.importFlashcardSet('{"name": "General Knowledge","cards": [{"question": "What is the largest planet?","answer": "Jupiter"}]}');
+    List<FlashcardSet> flashcardSets = flashcardService.importFlashcardSet('[{"name": "General Knowledge","cards": [{"question": "What is the largest planet?","answer": "Jupiter"}]}]');
 
-    expect("General Knowledge", flashcardSet.name);
-    expect(1, flashcardSet.flashcards.length);
+    expect("General Knowledge", flashcardSets.first.name);
+    expect(1, flashcardSets.first.flashcards.length);
   });
 }

@@ -7,8 +7,8 @@ import 'package:think_flash/service/flashcard_service.dart';
 import 'package:think_flash/ui/widgets/common/app_bar.dart';
 import 'package:think_flash/ui/widgets/common/button.dart';
 import 'package:think_flash/ui/widgets/common/section_heading.dart';
-import 'package:think_flash/ui/widgets/flashcard_set/flashcard_form.dart';
-import 'package:think_flash/ui/widgets/flashcard_set/flashcard_tile.dart';
+import 'package:think_flash/ui/screen/flashcard_set/flashcard_form.dart';
+import 'package:think_flash/ui/widgets/flashcard_set/flashcard_edit_tile.dart';
 
 class FlashcardSetForm extends StatefulWidget {
   const FlashcardSetForm({
@@ -58,7 +58,7 @@ class _FlashcardSetFormState extends State<FlashcardSetForm> {
       : ListView.builder(
           shrinkWrap: true,
           itemCount: flashcards.length,
-          itemBuilder: (context, index) => FlashcardTile(
+          itemBuilder: (context, index) => FlashcardEditTile(
             flashcard: flashcards[index],
             onEditPressed: (flashcard) => onEditPressed(flashcard),
             onDeletePressed: (flashcard) => onDeletePressed(flashcard),

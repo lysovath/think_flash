@@ -2,12 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:think_flash/model/flashcard_category.dart';
 import 'package:think_flash/model/flashcard_set.dart';
 import 'package:think_flash/service/flashcard_service.dart';
+import 'package:think_flash/ui/screen/flashcard_set/flashcard_set_detail_screen.dart';
 import 'package:think_flash/ui/widgets/common/button.dart';
 import 'package:think_flash/ui/widgets/common/section_heading.dart';
-import 'package:think_flash/ui/widgets/flashcard_set/category_filter.dart';
-import 'package:think_flash/ui/widgets/flashcard_set/category_form.dart';
-import 'package:think_flash/ui/widgets/flashcard_set/flashcard_set_form.dart';
-import 'package:think_flash/ui/widgets/flashcard_set/flashcard_set_tile.dart';
+import 'package:think_flash/ui/screen/flashcard_set/category_filter.dart';
+import 'package:think_flash/ui/screen/flashcard_set/category_form.dart';
+import 'package:think_flash/ui/screen/flashcard_set/flashcard_set_form.dart';
+import 'package:think_flash/ui/screen/flashcard_set/import_form.dart';
+import 'package:think_flash/ui/widgets/flashcard_set/flashcard_set_edit_tile.dart';
 
 class FlashcardSetScreen extends StatefulWidget {
   const FlashcardSetScreen({super.key, required this.flashcardService});
@@ -27,6 +29,15 @@ class _FlashcardSetScreenState extends State<FlashcardSetScreen> {
       context: context,
       builder: (context) => CategoryForm(flashcardService: widget.flashcardService),
     );
+  }
+
+  void onImportSetsPress(BuildContext context) async {
+    await showModalBottomSheet(
+      isScrollControlled: true,
+      context: context,
+      builder: (context) => ImportForm(flashcardService: widget.flashcardService),
+    );
+    setState(() {});
   }
 
   void onCreateFlashcardSetPress(BuildContext context) async {
@@ -67,6 +78,10 @@ class _FlashcardSetScreenState extends State<FlashcardSetScreen> {
     });
   }
 
+  void onFlashcardSetClick(FlashcardSet flashCardSet){
+    Navigator.push(context, MaterialPageRoute(builder: (context) => FlashcardSetDetailScreen(flashcardService: widget.flashcardService, flashcardSet: flashCardSet)));
+  }
+
   Widget get flashcardSetsSectionContent {
     List<FlashcardSet> filteredSets = widget.flashcardService
         .filterFlashcardSetByCategories(
@@ -85,11 +100,11 @@ class _FlashcardSetScreenState extends State<FlashcardSetScreen> {
       shrinkWrap: true,
       physics: NeverScrollableScrollPhysics(),
       itemCount: filteredSets.length,
-      itemBuilder: (context, index) => FlashcardSetTile(
+      itemBuilder: (context, index) => FlashcardSetEditTile(
         flashcardSet: filteredSets[index],
         onDeletePressed: (flashcardSet) => onDeletePressed(flashcardSet),
         onEditPressed: (flashcardSet) => onEditPressed(flashcardSet),
-        onStartLearningPressed: (flashcardSet) => {},
+        onTileClick: (flashcardSet) => onFlashcardSetClick(flashcardSet),
       ),
     );
   }
@@ -120,6 +135,11 @@ class _FlashcardSetScreenState extends State<FlashcardSetScreen> {
                       onPressed: () => onCreateCategoryPress(context),
                       label: "+ New Category",
                       buttonType: ButtonType.secondary,
+                    ),
+                    AppButton(
+                      onPressed: () => onImportSetsPress(context),
+                      label: "Import Sets",
+                      buttonType: ButtonType.primary,
                     ),
                     AppButton(
                       onPressed: () => onCreateFlashcardSetPress(context),

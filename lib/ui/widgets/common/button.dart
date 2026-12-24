@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:think_flash/theme/app_theme.dart';
 
-enum ButtonType { primary, secondary, warning }
+enum ButtonType { primary, secondary, warning, success, disabled }
 
 class AppButton extends StatelessWidget {
   const AppButton({
@@ -21,13 +21,20 @@ class AppButton extends StatelessWidget {
     ButtonType.secondary => AppTheme.secondaryColor,
 
     ButtonType.warning => AppTheme.warningColor,
+
+    ButtonType.success => AppTheme.successColor,
+
+    ButtonType.disabled => AppTheme.disabledColor,
   };
 
   @override
   Widget build(BuildContext context) {
     return ElevatedButton(
-      onPressed: onPressed,
-      style: ElevatedButton.styleFrom(backgroundColor: buttonColor),
+      onPressed: buttonType == ButtonType.disabled ? null : onPressed,
+      style: ElevatedButton.styleFrom(
+        backgroundColor: buttonColor,
+        disabledBackgroundColor: AppTheme.disabledColor,
+      ),
       child: Text(label, style: TextStyle(color: Colors.black)),
     );
   }

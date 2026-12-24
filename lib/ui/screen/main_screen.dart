@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:think_flash/service/flashcard_service.dart';
 import 'package:think_flash/ui/widgets/common/app_bar.dart';
 import 'package:think_flash/ui/screen/main_tab/flashcard_set_screen.dart';
-import 'package:think_flash/ui/screen/main_tab/history_screen.dart';
+import 'package:think_flash/ui/screen/main_tab/export_screen.dart';
 import 'package:think_flash/ui/screen/main_tab/home_screen.dart';
 
 
@@ -29,13 +29,13 @@ class _MainScreenState extends State<MainScreen> {
   List<Widget> get screen => [
     HomeScreen(flashcardService: widget.flashcardService,),
     FlashcardSetScreen(flashcardService: widget.flashcardService,),
-    HistoryScreen(),
+    ExportScreen(flashcardService: widget.flashcardService,),
   ];
 
   static const List<_TabItem> tabs = [
     _TabItem(icon: Icons.home, label: "Home"),
     _TabItem(icon: Icons.style, label: "Flashcard Set"),
-    _TabItem(icon: Icons.history, label: "History")
+    _TabItem(icon: Icons.file_upload, label: "Export")
   ];
 
   @override
