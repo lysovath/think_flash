@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:think_flash/model/flashcard_category.dart';
 import 'package:think_flash/model/flashcard_set.dart';
-import 'package:think_flash/service/flashcard_service.dart';
+import 'package:think_flash/service/think_flash_service.dart';
 import 'package:think_flash/ui/screen/flashcard_set/flashcard_set_detail_screen.dart';
 import 'package:think_flash/ui/widgets/common/button.dart';
 import 'package:think_flash/ui/widgets/common/section_heading.dart';
@@ -14,7 +14,7 @@ import 'package:think_flash/ui/widgets/flashcard_set/flashcard_set_edit_tile.dar
 class FlashcardSetScreen extends StatefulWidget {
   const FlashcardSetScreen({super.key, required this.flashcardService});
 
-  final FlashcardService flashcardService;
+  final ThinkFlashService flashcardService;
 
   @override
   State<FlashcardSetScreen> createState() => _FlashcardSetScreenState();

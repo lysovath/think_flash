@@ -4,7 +4,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:think_flash/model/flashcard_category.dart';
-import 'package:think_flash/service/flashcard_service.dart';
+import 'package:think_flash/service/think_flash_service.dart';
 import 'package:think_flash/ui/widgets/common/button.dart';
 import 'package:think_flash/ui/widgets/common/section_heading.dart';
 
@@ -14,7 +14,7 @@ class CategoryForm extends StatefulWidget {
 
 
   final FlashcardCategory? flashcardCategory;
-  final FlashcardService flashcardService;
+  final ThinkFlashService flashcardService;
   @override
   State<CategoryForm> createState() => _CategoryFormState();
 }

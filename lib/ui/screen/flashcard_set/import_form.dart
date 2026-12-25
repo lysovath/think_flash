@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:think_flash/model/flashcard_set.dart';
-import 'package:think_flash/service/flashcard_service.dart';
+import 'package:think_flash/service/think_flash_service.dart';
 import 'package:think_flash/ui/widgets/common/button.dart';
 import 'package:think_flash/ui/widgets/common/section_heading.dart';
 
 class ImportForm extends StatefulWidget {
   const ImportForm({super.key, required this.flashcardService});
 
-  final FlashcardService flashcardService;
+  final ThinkFlashService flashcardService;
 
   @override
   State<ImportForm> createState() => _ImportFormState();

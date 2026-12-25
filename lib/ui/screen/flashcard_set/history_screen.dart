@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:think_flash/model/evaluation_history.dart';
 import 'package:think_flash/model/flashcard_set.dart';
-import 'package:think_flash/service/flashcard_service.dart';
+import 'package:think_flash/service/think_flash_service.dart';
 import 'package:think_flash/ui/widgets/common/app_bar.dart';
 import 'package:think_flash/ui/widgets/common/section_heading.dart';
 import 'package:think_flash/ui/widgets/flashcard_set/history_tile.dart';
@@ -14,7 +14,7 @@ class HistoryScreen extends StatelessWidget {
   });
 
   final FlashcardSet flashcardSet;
-  final FlashcardService flashcardService;
+  final ThinkFlashService flashcardService;
 
   List<EvalHistory> get histories =>
       flashcardService.getHistory(flashcardSet).reversed.toList();

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:think_flash/model/flashcard_set.dart';
-import 'package:think_flash/service/flashcard_service.dart';
+import 'package:think_flash/service/think_flash_service.dart';
 import 'package:think_flash/ui/widgets/common/button.dart';
 import 'package:think_flash/ui/widgets/common/section_heading.dart';
 import 'package:think_flash/ui/widgets/flashcard_set/flashcard_set_tile.dart';
@@ -9,7 +9,7 @@ import 'package:think_flash/ui/widgets/flashcard_set/flashcard_set_tile.dart';
 class ExportScreen extends StatefulWidget {
   const ExportScreen({super.key, required this.flashcardService});
 
-  final FlashcardService flashcardService;
+  final ThinkFlashService flashcardService;
 
   @override
   State<ExportScreen> createState() => _ExportScreenState();

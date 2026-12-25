@@ -3,11 +3,11 @@
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:think_flash/model/flashcard_set.dart';
-import 'package:think_flash/service/flashcard_service.dart';
+import 'package:think_flash/service/think_flash_service.dart';
 
 void main(){
   test("SuccessFully Create a Set",() {
-    final flashcardService = FlashcardService();
+    final flashcardService = ThinkFlashService();
 
     flashcardService.createFlashcardSet("Test");
 
@@ -17,7 +17,7 @@ void main(){
   });
 
   test("Successfully create flashcard", () {
-    final flashcardService = FlashcardService();
+    final flashcardService = ThinkFlashService();
 
     flashcardService.createFlashcardSet("Test");
     String setId = flashcardService.flashcardSets.first.id;
@@ -28,7 +28,7 @@ void main(){
   });
 
   test("Successfully remove flashcard from Set", (){
-    final flashcardService = FlashcardService();
+    final flashcardService = ThinkFlashService();
 
     flashcardService.createFlashcardSet("Test");
     String setId = flashcardService.flashcardSets.first.id;
@@ -45,7 +45,7 @@ void main(){
   });
 
   test("Successfully create a category", () {
-    final flashcardService = FlashcardService();
+    final flashcardService = ThinkFlashService();
 
     flashcardService.createCategory("Test");
 
@@ -53,7 +53,7 @@ void main(){
   });
 
   test("Successfully assigned a category to a Set", () {
-    final flashcardService = FlashcardService();
+    final flashcardService = ThinkFlashService();
 
     flashcardService.createFlashcardSet("Set1");
     flashcardService.createCategory("Category1");
@@ -68,7 +68,7 @@ void main(){
   });
 
   test("Successfully export flashcard", () {
-    final flashcardService = FlashcardService();
+    final flashcardService = ThinkFlashService();
 
     flashcardService.createFlashcardSet("Test");
     flashcardService.addFlashcardToSet(flashcardService.flashcardSets.first.id, question: "Hello", answer: "World");
@@ -79,7 +79,7 @@ void main(){
   });
 
   test("Successfully import flashcard", () {
-    final flashcardService = FlashcardService();
+    final flashcardService = ThinkFlashService();
 
     List<FlashcardSet> flashcardSets = flashcardService.importFlashcardSet('[{"name": "General Knowledge","cards": [{"question": "What is the largest planet?","answer": "Jupiter"}]}]');
 

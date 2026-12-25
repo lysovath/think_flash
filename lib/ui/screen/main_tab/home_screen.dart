@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:think_flash/service/flashcard_service.dart';
+import 'package:think_flash/service/think_flash_service.dart';
 import 'package:think_flash/theme/app_theme.dart';
 import 'package:think_flash/ui/widgets/home/stat_card.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key, required this.flashcardService});
 
-  final FlashcardService flashcardService;
+  final ThinkFlashService flashcardService;
 
   @override
   Widget build(BuildContext context) {

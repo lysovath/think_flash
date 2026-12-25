@@ -1,6 +1,6 @@
 
 import 'package:flutter/material.dart';
-import 'package:think_flash/service/flashcard_service.dart';
+import 'package:think_flash/service/think_flash_service.dart';
 import 'package:think_flash/ui/widgets/common/app_bar.dart';
 import 'package:think_flash/ui/screen/main_tab/flashcard_set_screen.dart';
 import 'package:think_flash/ui/screen/main_tab/export_screen.dart';
@@ -17,7 +17,7 @@ class _TabItem {
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key, required this.flashcardService});
 
-  final FlashcardService flashcardService;
+  final ThinkFlashService flashcardService;
 
   @override
   State<MainScreen> createState() => _MainScreenState();

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:think_flash/model/flashcard_category.dart';
 import 'package:think_flash/model/flashcard_set.dart';
-import 'package:think_flash/service/flashcard_service.dart';
+import 'package:think_flash/service/think_flash_service.dart';
 import 'package:think_flash/ui/screen/flashcard_set/history_screen.dart';
 import 'package:think_flash/ui/screen/flashcard_set/study_session_screen.dart';
 import 'package:think_flash/ui/widgets/common/app_bar.dart';
@@ -18,7 +18,7 @@ class FlashcardSetDetailScreen extends StatelessWidget {
     this.onViewHistoryPressed,
   });
 
-  final FlashcardService flashcardService;
+  final ThinkFlashService flashcardService;
   final FlashcardSet flashcardSet;
   final VoidCallback? onStartLearningPressed;
   final VoidCallback? onViewHistoryPressed;
