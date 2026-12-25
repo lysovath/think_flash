@@ -43,12 +43,11 @@ class _ExportScreenState extends State<ExportScreen> {
       flashcardSetIds: selectedSetIds.toList(),
     );
 
-    Clipboard.setData(ClipboardData(text: exportedJson));
 
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
-          "Copied ${selectedSetIds.length} flashcard set(s) JSON to clipboard.",
+          "Copied ${selectedSetIds.length} flashcard set JSON to clipboard.",
         ),
       ),
     );
@@ -56,7 +55,7 @@ class _ExportScreenState extends State<ExportScreen> {
 
   Widget get flashcardSetsSectionContent {
     if (flashcardSets.isEmpty) {
-      return const Text("There's no flashcard set yet!");
+      return const Text("There is no flashcard set yet!");
     }
 
     return ListView.builder(
