@@ -121,6 +121,7 @@ class FlashcardSetDetailScreen extends StatelessWidget {
                         ),
                     label: "View history",
                     buttonType: ButtonType.secondary,
+                    textColor: Colors.white,
                   ),
                 ],
               ),
