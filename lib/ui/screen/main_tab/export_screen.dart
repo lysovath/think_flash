@@ -43,6 +43,8 @@ class _ExportScreenState extends State<ExportScreen> {
       flashcardSetIds: selectedSetIds.toList(),
     );
 
+    Clipboard.setData(ClipboardData(text: exportedJson));
+    
 
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
