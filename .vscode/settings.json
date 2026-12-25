@@ -8,7 +8,7 @@
   // =========================================================
 
   // PRIMARY SWITCH: Disable built-in VS Code AI and Copilot
-  "chat.disableAIFeatures": true,
+  "chat.disableAIFeatures": false,
 
   // No inline AI suggestions
   "editor.inlineSuggest.enabled": false,
