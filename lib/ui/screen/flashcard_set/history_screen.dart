@@ -53,8 +53,8 @@ class HistoryScreen extends StatelessWidget {
                   Text(
                     flashcardSet.name,
                     style: const TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight(800),
+                      fontSize: 18,
+                      fontWeight: FontWeight(700),
                     ),
                   ),
                 ],
