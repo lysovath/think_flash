@@ -9,11 +9,13 @@ class AppButton extends StatelessWidget {
     required this.onPressed,
     required this.label,
     required this.buttonType,
+    this.textColor,
   });
 
   final void Function() onPressed;
   final String label;
   final ButtonType buttonType;
+  final Color? textColor;
 
   Color get buttonColor => switch (buttonType) {
     ButtonType.primary => AppTheme.primaryColor,
@@ -35,7 +37,7 @@ class AppButton extends StatelessWidget {
         backgroundColor: buttonColor,
         disabledBackgroundColor: AppTheme.disabledColor,
       ),
-      child: Text(label, style: TextStyle(color: Colors.black)),
+      child: Text(label, style: TextStyle(color: textColor ?? Colors.black)),
     );
   }
 }
