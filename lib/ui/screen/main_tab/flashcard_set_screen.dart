@@ -135,6 +135,7 @@ class _FlashcardSetScreenState extends State<FlashcardSetScreen> {
                       onPressed: () => onCreateCategoryPress(context),
                       label: "+ New Category",
                       buttonType: ButtonType.secondary,
+                      textColor: Colors.white,
                     ),
                     AppButton(
                       onPressed: () => onImportSetsPress(context),
@@ -163,6 +164,7 @@ class _FlashcardSetScreenState extends State<FlashcardSetScreen> {
                       onPressed: () => onFilterPressed(context),
                       label: "Filter",
                       buttonType: ButtonType.secondary,
+                      textColor: Colors.white,
                     ),
                   ],
                 ),
